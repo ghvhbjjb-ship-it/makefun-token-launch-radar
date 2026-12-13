@@ -2,3 +2,7 @@ out/
 out2/
 node_modules/
 input/snapshot.json
+
+board.json
+data.js
+dossier.json
