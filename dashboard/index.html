@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by expected launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🛰️ Token Launch Radar</h1>
+    <p class="sub">Pre-token DeFi protocols ranked by <b>expected launch value</b> — implied value × empirical launch odds — with a costed farm plan for each. Built for make.fun's token-radar-01 bounty.</p>
+    <div id="kpis" class="kpis"></div>
+    <p id="snapline" class="snap"></p>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="tabs">
+    <button data-tab="board" class="active">Board</button>
+    <button data-tab="model">Model &amp; validation</button>
+    <button data-tab="audit">Accounting audit</button>
+  </nav>
+
+  <section id="tab-board">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name or slug…">
+      <select id="cat"><option value="">All categories</option></select>
+      <select id="chain"><option value="">All chains</option></select>
+      <select id="verdict">
+        <option value="">All verdicts</option><option>Priority</option><option>Watch</option>
+        <option>Speculative</option><option>Skip</option>
+      </select>
+      <select id="mintvl">
+        <option value="0">Any TVL</option><option value="10000000">TVL ≥ $10M</option>
+        <option value="50000000">TVL ≥ $50M (watchlist floor)</option>
+        <option value="200000000">TVL ≥ $200M</option>
+      </select>
+      <label class="check"><input type="checkbox" id="watchonly"> Watchlist only</label>
+      <select id="sort">
+        <option value="rank">Sort: rank (expected value)</option>
+        <option value="implied">Sort: implied value</option>
+        <option value="odds">Sort: launch odds</option>
+        <option value="tvl">Sort: TVL</option>
+        <option value="evhour">Sort: EV per farm hour</option>
+      </select>
+    </div>
+    <p id="countline" class="count"></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+          <th class="num">Implied value</th><th class="num">Launch odds</th>
+          <th class="num">Expected value</th><th>Verdict</th><th class="num">7d TVL</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="fine">Expected value is a screening estimate from snapshot figures only — not a promised airdrop or return. A protocol recorded with no token may still have one. Click a row for the full breakdown and farm plan.</p>
+  </section>
+
+  <section id="tab-model" hidden>
+    <div id="modelbox" class="card"></div>
+  </section>
+  <section id="tab-audit" hidden>
+    <div id="auditbox" class="card"></div>
+  </section>
+</main>
+
+<div id="drawer" hidden>
+  <div class="drawer-card">
+    <button id="close" aria-label="Close">✕</button>
+    <div id="detail"></div>
+  </div>
+</div>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
