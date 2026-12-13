@@ -61,7 +61,7 @@ function normalise(r: any): P | null {
   const tvl = num(r.tvl) ?? num(r.tvl_usd) ?? num(r.totalLiquidityUSD);
   if (!slug || tvl === null || tvl <= 0) return null;
   const symbol = r.symbol && r.symbol !== "-" ? String(r.symbol) : null;
-  const mcap = num(r.mcap) ?? num(r.marketCap) ?? num(r.market_cap);
+  const mcap = num(r.mcap) ?? num(r.mcap_usd) ?? num(r.marketCap) ?? num(r.market_cap);
   const hasToken = Boolean(symbol || r.gecko_id || r.geckoId || r.cmcId || (mcap !== null && mcap > 0));
   let listedAt: number | null = null;
   if (typeof r.listedAt === "number") listedAt = r.listedAt;

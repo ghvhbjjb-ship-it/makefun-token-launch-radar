@@ -36,7 +36,7 @@ for (const [file, hash] of shots) {
   const url = "file://" + path.join(dash, "index.html") + hash;
   execFileSync(chrome, [
     "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-    "--window-size=1600,1000", "--virtual-time-budget=4000",
+    "--window-size=1440,900", "--virtual-time-budget=4000",
     "--screenshot=" + path.join(outDir, file), url,
   ], { stdio: "pipe" });
   console.log(file, fs.statSync(path.join(outDir, file)).size, "bytes", hash || "(board)");
